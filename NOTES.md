@@ -79,8 +79,22 @@ from Draft 1 or earlier editions' DRAFTS.
 
 ## Kit check
 
-(TODO — fill in after running `node cli/makefun.mjs check` from the kit
-dir; expected: transcripts_present fails before bundling, the rest pass.)
+Baseline run 8 Des 03:05 WIB (`node cli/makefun.mjs check --kit .
+--repo ../repo --worktree`, no transcripts yet): **4 passed, 1 failed,
+15 skipped, 5 deferred to submission.**
+- Passed: competition_open (now between opening 2026-12-07T20:00:00Z
+  and deadline 2026-12-08T20:00:00Z), snapshot (7 files, 14,813 bytes,
+  within caps), license_osi (MIT), entrypoint (main.ts → node22).
+- Failed (EXPECTED): transcripts_present — no bundle yet; the
+  coordinator bundles the sessions and re-checks to 0 failed.
+- Skipped: all 15 transcript-gate checks (nothing parsed yet).
+- Deferred to submission, all satisfied in fact: repo_public (repo is
+  public), repo_owner (.makefun/owner.json names wallet
+  FFAh...93XF), repo_created_after_open (created 7 Des 20:03:46Z),
+  commit_in_repo (commit 037b4e7b pushed to main),
+  duplicate_snapshot (files are own work, not the starter).
+- The check also printed the play code itself: code 0 =
+  makefun-rabbit-paddock-sailboat — matches the coordinator's value.
 
 ## After the coordinator posts (next steps)
 
